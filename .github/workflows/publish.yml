@@ -29,22 +29,21 @@ jobs:
           path: dist
 
       - name: 列出产物
-        run: ls -lh dist
+        run: |
+          echo '---- 8< 1 ----' | tee /tmp/probe.txt
+          ls -lR dist | tee -a /tmp/probe.txt
+          echo '---- 8< 2 ----' | tee -a /tmp/probe.txt
 
-      - name: 发布 Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: fw-${{ github.event.inputs.run_id || '46145497394' }}
-          name: iStoreOS RE-CS-02 固件（构建 ${{ github.event.inputs.run_id || '46145497394' }}）
-          body: |
-            目标机型：`jdcloud_re-cs-02`（京东云 AX6600 雅典娜），基于 iStoreOS 25.12 编译。
-
-            内置：OAF（appfilter + kmod-oaf + luci-app-oaf）、OpenClash、Lucky（后端）。
-
-            升级：`sysupgrade -n /tmp/*-squashfs-sysupgrade.bin`，或在 LuCI「系统 → 备份/升级」上传固件。
-          files: |
-            dist/*squashfs-sysupgrade.bin
-            dist/*initramfs*
-            dist/*.manifest
-            dist/sha256sums
-            dist/profiles.json
+      - name: 发布 Release（gh CLI）
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ github.event.inputs.run_id || '46145497394' }}
+        run: |
+          set -x
+          TAG="fw-$RID"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" \
+            --title "iStoreOS RE-CS-02 固件（构建 $RID）" \
+            --notes "目标机型 jdcloud_re-cs-02（京东云 AX6600 雅典娜），iStoreOS 25.12。内置 OAF / OpenClash / Lucky（后端）。升级：sysupgrade -n /tmp/*-squashfs-sysupgrade.bin" \
+            dist/*squashfs-sysupgrade.bin dist/*initramfs* dist/*.manifest dist/sha256sums dist/profiles.json
+          gh release view "$TAG" --json assets --jq '.assets[].name'
