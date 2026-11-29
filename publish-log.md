@@ -1,7 +1,116 @@
 # 发布日志
 
 ```
+### 文件清单
+dist/final-apps.txt
+dist/openwrt/bin/targets/qualcommax/ipq60xx/config.buildinfo
+dist/openwrt/bin/targets/qualcommax/ipq60xx/feeds.buildinfo
+dist/openwrt/bin/targets/qualcommax/ipq60xx/istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02-initramfs-uImage.itb
+dist/openwrt/bin/targets/qualcommax/ipq60xx/istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade.bin
+dist/openwrt/bin/targets/qualcommax/ipq60xx/istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02.manifest
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/base-files-1~111a980.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/block-mount-2026.05.23~16718b6e-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/dropbear-2025.89-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/fstools-2026.05.23~16718b6e-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/fwtool-2025.10.03~04cd252e-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/index.json
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/ipq-wifi-jdcloud_re-cs-02-2026.05.18~e20f4c6f-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/istoreos-files-1.0-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kernel-6.12.112~ec5dbb7d4950eae7e029358cbd1fffa2-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-ath-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-ath11k-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-ath11k-ahb-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-ath11k-pci-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-cfg80211-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-aead-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-ccm-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-cmac-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-crc32-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-crc32c-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-ctr-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-gcm-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-geniv-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-gf128-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-ghash-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-hash-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-hmac-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-manager-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-michael-mic-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-null-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-rng-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-seqiv-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-sha3-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-crypto-sha512-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-fs-ext4-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-fs-f2fs-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-gpio-button-hotplug-6.12.112-r5.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-hwmon-core-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-i2c-core-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-inet-diag-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-leds-gpio-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-lib-crc-ccitt-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-lib-crc16-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-lib-crc32c-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-mac80211-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-mhi-bus-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-conntrack-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-conntrack-netlink-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-conntrack6-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-flow-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-log-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-log6-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-nat-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-reject-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-reject6-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nf-tproxy-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nfnetlink-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nft-core-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nft-fib-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nft-nat-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nft-offload-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nft-tproxy-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-nls-base-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-oaf-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-ppp-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-pppoe-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-pppox-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-qca-nss-dp-6.12.112.2025.11.24~19c51af0-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-qca-ssdk-6.12.112.2025.05.30~446db12b-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-qcom-qmi-helpers-6.12.112.6.18.55-r3.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-qrtr-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-qrtr-mhi-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-qrtr-smd-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-slhc-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-thermal-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-tun-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb-common-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb-core-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb-dwc3-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb-dwc3-qcom-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb-roles-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb-xhci-hcd-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/kmod-usb3-6.12.112-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/libc-1.2.5-r5.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/libgcc1-14.3.0-r5.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/libpthread-1.2.5-r5.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/librt-1.2.5-r5.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/mtd-27.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/packages.adb
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/ubi-utils-2.3.0-r1.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/packages/uboot-envtools-2025.10-r2.apk
+dist/openwrt/bin/targets/qualcommax/ipq60xx/profiles.json
+dist/openwrt/bin/targets/qualcommax/ipq60xx/sha256sums
+dist/openwrt/bin/targets/qualcommax/ipq60xx/version.buildinfo
 ### delete
+release not found
+(无旧 release)
 ### create
-no matches found for `dist/*squashfs-sysupgrade.bin`
+上传: dist/openwrt/bin/targets/qualcommax/ipq60xx/sha256sums dist/openwrt/bin/targets/qualcommax/ipq60xx/istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02-initramfs-uImage.itb dist/openwrt/bin/targets/qualcommax/ipq60xx/profiles.json dist/openwrt/bin/targets/qualcommax/ipq60xx/istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02.manifest dist/openwrt/bin/targets/qualcommax/ipq60xx/istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade.bin 
+https://github.com/rxy0924/istoreos-jdcloud-recs02/releases/tag/fw-46145497394
+### assets
+istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02-initramfs-uImage.itb
+istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02-squashfs-sysupgrade.bin
+istoreos-qualcommax-ipq60xx-jdcloud_re-cs-02.manifest
+profiles.json
+sha256sums
 ```
