@@ -20,6 +20,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: 下载构建产物
         uses: actions/download-artifact@v4
         with:
@@ -29,21 +31,39 @@ jobs:
           path: dist
 
       - name: 列出产物
-        run: |
-          echo '---- 8< 1 ----' | tee /tmp/probe.txt
-          ls -lR dist | tee -a /tmp/probe.txt
-          echo '---- 8< 2 ----' | tee -a /tmp/probe.txt
+        run: ls -lR dist
 
       - name: 发布 Release（gh CLI）
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           RID: ${{ github.event.inputs.run_id || '46145497394' }}
         run: |
-          set -x
+          set -o pipefail
           TAG="fw-$RID"
-          gh release delete "$TAG" --yes --cleanup-tag || true
-          gh release create "$TAG" \
-            --title "iStoreOS RE-CS-02 固件（构建 $RID）" \
-            --notes "目标机型 jdcloud_re-cs-02（京东云 AX6600 雅典娜），iStoreOS 25.12。内置 OAF / OpenClash / Lucky（后端）。升级：sysupgrade -n /tmp/*-squashfs-sysupgrade.bin" \
-            dist/*squashfs-sysupgrade.bin dist/*initramfs* dist/*.manifest dist/sha256sums dist/profiles.json
-          gh release view "$TAG" --json assets --jq '.assets[].name'
+          {
+            echo "### delete"
+            gh release delete "$TAG" --yes --cleanup-tag || echo "(无旧 release)"
+            echo "### create"
+            gh release create "$TAG" \
+              --title "iStoreOS RE-CS-02 固件（构建 $RID）" \
+              --notes "目标机型 jdcloud_re-cs-02（京东云 AX6600 雅典娜），iStoreOS 25.12。内置 OAF / OpenClash / Lucky（后端）。升级：sysupgrade -n /tmp/*-squashfs-sysupgrade.bin" \
+              dist/*squashfs-sysupgrade.bin dist/*initramfs* dist/*.manifest dist/sha256sums dist/profiles.json
+            echo "### assets"
+            gh release view "$TAG" --json assets --jq '.assets[].name'
+          } 2>&1 | tee publish.log
+
+      - name: 回写发布日志
+        if: always()
+        run: |
+          {
+            echo "# 发布日志"; echo
+            echo '```'
+            cat publish.log 2>/dev/null || echo '(无日志)'
+            echo '```'
+          } > publish-log.md
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add publish-log.md
+          git commit -m 'publish log [skip ci]' || echo 'no change'
+          git push || echo 'push failed'
