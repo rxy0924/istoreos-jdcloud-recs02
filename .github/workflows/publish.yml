@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: '构建运行的 run id（留空则自动找最近一次成功的 build）'
-        required: false
+        description: '要发布的构建运行 ID（build.yml 的 run id）'
+        required: true
+        default: '46145497394'
   push:
     branches: [ main ]
     paths:
@@ -19,39 +20,28 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: 确定要发布的构建
-        id: pick
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          RID="${{ github.event.inputs.run_id }}"
-          if [ -z "$RID" ]; then
-            RID=$(gh run list --workflow=build.yml --status=success --limit=1 --json databaseId --jq '.[0].databaseId')
-          fi
-          echo "选中的运行: $RID"
-          echo "run_id=$RID" >> "$GITHUB_OUTPUT"
-          gh run view "$RID" --json displayTitle,headSha,createdAt
-
       - name: 下载构建产物
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download "${{ steps.pick.outputs.run_id }}" -n istoreos-jdcloud-re-cs-02 -D dist
-          ls -lh dist
+        uses: actions/download-artifact@v4
+        with:
+          name: istoreos-jdcloud-re-cs-02
+          run-id: ${{ github.event.inputs.run_id || '46145497394' }}
+          github-token: ${{ github.token }}
+          path: dist
+
+      - name: 列出产物
+        run: ls -lh dist
 
       - name: 发布 Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: fw-${{ steps.pick.outputs.run_id }}
-          name: iStoreOS RE-CS-02 (build ${{ steps.pick.outputs.run_id }})
+          tag_name: fw-${{ github.event.inputs.run_id || '46145497394' }}
+          name: iStoreOS RE-CS-02 固件（构建 ${{ github.event.inputs.run_id || '46145497394' }}）
           body: |
-            由构建运行 ${{ steps.pick.outputs.run_id }} 的产物发布。
+            目标机型：`jdcloud_re-cs-02`（京东云 AX6600 雅典娜），基于 iStoreOS 25.12 编译。
 
-            目标机型：`jdcloud_re-cs-02`（京东云 AX6600 雅典娜），iStoreOS 25.12。
+            内置：OAF（appfilter + kmod-oaf + luci-app-oaf）、OpenClash、Lucky（后端）。
 
-            升级：`sysupgrade -n /tmp/*-squashfs-sysupgrade.bin`，或在 LuCI「系统 → 备份/升级」上传。
+            升级：`sysupgrade -n /tmp/*-squashfs-sysupgrade.bin`，或在 LuCI「系统 → 备份/升级」上传固件。
           files: |
             dist/*squashfs-sysupgrade.bin
             dist/*initramfs*
