@@ -31,7 +31,7 @@ jobs:
           path: dist
 
       - name: 列出产物
-        run: ls -lR dist
+        run: find dist -type f | head -40
 
       - name: 发布 Release（gh CLI）
         continue-on-error: true
@@ -42,13 +42,18 @@ jobs:
           set -o pipefail
           TAG="fw-$RID"
           {
+            echo "### 文件清单"
+            find dist -type f | sort
             echo "### delete"
             gh release delete "$TAG" --yes --cleanup-tag || echo "(无旧 release)"
             echo "### create"
+            FILES=$(find dist -type f \( -name '*squashfs-sysupgrade.bin' -o -name '*initramfs*' -o -name '*.manifest' -o -name 'sha256sums' -o -name 'profiles.json' \) | tr '\n' ' ')
+            echo "上传: $FILES"
+            # shellcheck disable=SC2086
             gh release create "$TAG" \
               --title "iStoreOS RE-CS-02 固件（构建 $RID）" \
               --notes "目标机型 jdcloud_re-cs-02（京东云 AX6600 雅典娜），iStoreOS 25.12。内置 OAF / OpenClash / Lucky（后端）。升级：sysupgrade -n /tmp/*-squashfs-sysupgrade.bin" \
-              dist/*squashfs-sysupgrade.bin dist/*initramfs* dist/*.manifest dist/sha256sums dist/profiles.json
+              $FILES
             echo "### assets"
             gh release view "$TAG" --json assets --jq '.assets[].name'
           } 2>&1 | tee publish.log
